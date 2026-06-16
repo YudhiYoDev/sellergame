@@ -1,0 +1,612 @@
+
+/* =========================================
+   TAMPILAN EKSTRIM UNTUK PC & LAPTOP
+   (Aktif otomatis jika layar lebih lebar dari 768px)
+   ========================================= */
+
+@media (min-width: 769px) {
+    /* 1. Reset Body & Container (Biar Lebar) */
+    body { padding-bottom: 0; background: #eef2f5; }
+    .container { max-width: 1200px; margin-left: 270px; padding-top: 30px; }
+
+    /* 2. Sulap Bottom Nav Jadi Sidebar Kiri (Dashboard Style) */
+    .bottom-nav {
+        top: 0; left: 0; width: 250px; height: 100vh;
+        flex-direction: column; justify-content: flex-start;
+        padding-top: 100px; background: var(--navy-dark);
+        border-top: none; border-right: 5px solid var(--gold);
+        box-shadow: 5px 0 15px rgba(0,0,0,0.2);
+    }
+    .nav-item { 
+        padding: 20px 0; color: #fff; opacity: 0.5; 
+        display: flex; align-items: center; justify-content: flex-start; 
+        padding-left: 40px; gap: 15px; margin-bottom: 5px;
+    }
+    .nav-item i { font-size: 24px; margin-bottom: 0; }
+    .nav-item span { font-size: 16px; font-weight: bold; }
+    
+    /* Efek Hover & Aktif di Sidebar */
+    .nav-item:hover { opacity: 1; background: rgba(255,255,255,0.05); }
+    .nav-item.active { 
+        background: rgba(255,255,255,0.1); opacity: 1; 
+        border-left: 5px solid var(--gold); color: var(--gold); 
+    }
+
+    /* 3. Sesuaikan Navbar & Running Text biar gak ketutupan Sidebar */
+    .navbar { width: calc(100% - 250px); margin-left: 250px; }
+    .running-text-container { margin-left: 250px; }
+
+    /* 4. Grid Game Jadi 6 Kolom & Lebih Besar */
+    .game-grid { grid-template-columns: repeat(6, 1fr); gap: 20px; }
+    .card-game { height: 180px; border-width: 3px; }
+    .game-name { font-size: 15px; padding-bottom: 15px; }
+
+    /* 5. Sulap Modal Beli Jadi Layout Split Kanan-Kiri */
+    .modal-content { max-width: 900px; height: auto; max-height: 85vh; }
+    .modal-body { display: flex; gap: 30px; padding: 30px; }
+    
+    /* Kolom Kiri: List Produk */
+    .modal-body > p:first-child { display: none; /* Sembunyikan tulisan "1. Pilih Nominal" */ }
+    #list-produk { flex: 1.5; height: 500px; overflow-y: auto; padding-right: 15px; grid-template-columns: repeat(3, 1fr); }
+    
+    /* Kolom Kanan: Form Input & Bayar */
+    #form-input-area { 
+        flex: 1; border-top: none !important; border-left: 2px dashed #ddd; 
+        padding-top: 0 !important; padding-left: 30px; margin-top: 0 !important; 
+        display: flex; flex-direction: column; justify-content: center;
+    }
+
+    /* 6. Modif Modal Pembayaran (QRIS) */
+    #modal-bayar .modal-content { max-width: 600px; }
+    #modal-bayar .modal-body { padding: 40px; }
+
+    /* 7. Landing Page Pecah Dua Kanan Kiri */
+    .landing-content { 
+        display: flex; flex-direction: row-reverse; align-items: center; 
+        justify-content: center; gap: 80px; max-width: 1200px; text-align: left; 
+    }
+    .landing-title { font-size: 70px; margin-bottom: 20px; }
+    .img-ba-landing { width: 350px; height: 350px; border-width: 8px; }
+    .badge-ba { font-size: 16px; padding: 10px 20px; bottom: -15px; }
+}
+/* =========================================
+   TEMA: FRESH LIGHT GREEN (HIJAU CERAH)
+   ========================================= */
+
+:root {
+    --navy-dark: #1b4332;    /* Sekarang jadi Hijau Hutan Gelap (Header) */
+    --navy-light: #2d6a4f;   /* Sekarang jadi Hijau Daun (Aksen) */
+    --white-bg: #f4fbf7;     /* Background Putih Kehijauan (Biar mata adem) */
+    --pure-white: #ffffff;   /* Putih Bersih (Card) */
+    --blue-btn: #28a745;     /* Sekarang jadi Hijau Terang untuk Tombol Utama */
+    --blue-shadow: #1e7e34;  /* Bayangan Tombol Hijau (Efek Timbul) */
+    --gold: #ffc107;         /* Aksen Emas (Tetap dipertahankan biar elegan) */
+    --text-dark: #333;       /* Warna Tulisan */
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Poppins', sans-serif; }
+
+body { 
+    background-color: var(--white-bg); 
+    color: var(--text-dark); 
+    padding-bottom: 80px; 
+}
+
+/* === TOMBOL 3D (TIMBUL) === */
+.btn-3d {
+    border: none;
+    background: var(--blue-btn);
+    color: white;
+    padding: 12px 20px;
+    border-radius: 12px;
+    font-weight: bold;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.1s;
+    /* RAHASIA EFEK TIMBUL */
+    box-shadow: 0 5px 0 var(--blue-shadow), 0 10px 10px rgba(0,0,0,0.1); 
+    transform: translateY(0);
+}
+
+.btn-3d:active {
+    /* Pas dipencet dia turun */
+    transform: translateY(5px); 
+    box-shadow: 0 0 0 var(--blue-shadow), 0 0 0 rgba(0,0,0,0); 
+}
+
+/* BUTTON CHECKOUT KHUSUS (GOLD/ORANGE) */
+.btn-checkout {
+    width: 100%;
+    padding: 15px;
+    background: #ff9800; /* Orange Segar */
+    color: white;
+    border: none;
+    border-radius: 50px;
+    font-weight: 800;
+    font-size: 16px;
+    margin-top: 15px;
+    cursor: pointer;
+    box-shadow: 0 5px 0 #e65100, 0 10px 10px rgba(0,0,0,0.1); 
+    transition: all 0.1s;
+}
+.btn-checkout:active { transform: translateY(5px); box-shadow: none; }
+
+
+#landing-page {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100vh;
+    background: linear-gradient(135deg, #0f5132 0%, #20c997 100%); /* Gradasi Hijau Segar */
+    z-index: 9999;
+    display: flex; align-items: center; justify-content: center;
+    text-align: center;
+}
+.landing-content { z-index: 2; padding: 20px; color: white; }
+.landing-title { font-size: 38px; font-weight: 800; margin-bottom: 10px; }
+.btn-enter {
+    background: white; color: var(--navy-dark);
+    padding: 15px 40px; font-size: 16px; font-weight: bold;
+    border: none; border-radius: 50px; cursor: pointer;
+    box-shadow: 0 5px 0 #ccc, 0 10px 20px rgba(0,0,0,0.2);
+    margin-top: 20px;
+    transition: 0.1s;
+}
+.btn-enter:active { transform: translateY(5px); box-shadow: none; }
+
+
+/* === NAVBAR === */
+.navbar {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 15px 20px; 
+    background: var(--navy-dark); /* Dongker */
+    color: white;
+    position: sticky; top: 0; z-index: 100;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+.logo { font-size: 20px; font-weight: 800; letter-spacing: 1px; }
+
+/* === CONTAINER UTAMA === */
+.container { padding: 20px; max-width: 600px; margin: 0 auto; }
+
+/* BANNER PROMO */
+.hero-banner {
+    background: linear-gradient(to right, #20c997, #4ad66d); /* Biru laut diganti Mint Hijau Muda */
+    padding: 20px; border-radius: 15px;
+    margin-bottom: 25px; display: flex; justify-content: space-between; align-items: center;
+    color: white;
+    box-shadow: 0 5px 15px rgba(32, 201, 151, 0.4); /* Bayangan hijau mint */
+}
+
+.section-title { 
+    font-size: 18px; margin-bottom: 15px; color: var(--navy-dark); font-weight: 700;
+    border-left: 5px solid var(--navy-dark); padding-left: 10px;
+}
+
+/* === CARD GAME (PUTIH BERSIH) === */
+.game-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.card-game {
+    position: relative;
+    height: 130px; /* Tinggi kotak */
+    border-radius: 15px; 
+    overflow: hidden; /* Biar foto gak keluar batas */
+    cursor: pointer;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    border: 2px solid white;
+    transition: transform 0.2s;
+}
+.card-game:hover { transform: translateY(-5px); border-color: var(--gold); }
+.bg-member {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Biar muka gak gepeng */
+    display: block;
+}
+.overlay-text {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    /* Gradasi hitam di bawah dipertajam sedikit biar teks makin menonjol */
+    padding: 35px 5px 8px 5px; 
+    background: linear-gradient(to top, rgba(0,0,0,0.95) 10%, rgba(0,0,0,0.4) 60%, transparent 100%);
+    text-align: center;
+}
+.game-name { 
+    font-size: 12px; 
+    font-weight: 800; /* Font ditebalkan maksimal */
+    color: #ffffff !important; /* Paksa warna putih bersih */
+    /* Tambahan efek bayangan hitam pekat di belakang tulisan */
+    text-shadow: 1px 1px 3px #000000, 0 0 10px #000000; 
+    display: block;
+    line-height: 1.2;
+    letter-spacing: 0.5px;
+}
+
+.game-icon { display: none; }
+
+/* === MODAL (POPUP) === */
+.modal { display: none; position: fixed; z-index: 999; left: 0; top: 0; width: 100%; height: 100%; background: rgba(0,10,30,0.8); backdrop-filter: blur(5px); }
+.modal-content { 
+    background: #fff; /* Modal Putih */
+    margin: 10% auto; width: 90%; max-width: 500px; height: 80vh; 
+    border-radius: 20px; display: flex; flex-direction: column; overflow: hidden;
+}
+.modal-header { padding: 15px; background: var(--navy-light); color: white; display: flex; justify-content: space-between; align-items: center;}
+.modal-body { padding: 20px; overflow-y: auto; flex: 1; background: #f9f9f9; }
+.close-btn { font-size: 28px; color: #fff; cursor: pointer; }
+
+/* ITEM PRODUK */
+.produk-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.item-produk { 
+    background: white; padding: 15px; border-radius: 12px; 
+    border: 2px solid #eee; cursor: pointer; 
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+.item-produk.selected { 
+    border-color: var(--blue-btn); 
+    background: #e3f2fd; /* Biru muda banget pas dipilih */
+    box-shadow: 0 0 10px rgba(0,123,255,0.2);
+}
+.item-name { font-size: 13px; color: #333; font-weight: 600; }
+.item-price { color: var(--navy-dark); font-weight: 800; display: block; margin-top: 5px; font-size: 14px;}
+
+/* FORM INPUT */
+.input-modern { 
+    width: 100%; padding: 15px; 
+    background: #fff; border: 2px solid #ddd; 
+    color: #333; margin-bottom: 10px; border-radius: 12px; font-size: 14px;
+}
+.input-modern:focus { border-color: var(--blue-btn); outline: none; }
+
+/* === CARD BANK (PEMBAYARAN) === */
+.card-bank {
+    background: white; padding: 15px; border-radius: 15px;
+    border: 1px solid #eee; margin-bottom: 15px; text-align: left;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+/* === NAVIGASI BAWAH (PUTIH) === */
+.bottom-nav { 
+    position: fixed; bottom: 0; width: 100%; 
+    background: white; /* Nav Putih */
+    display: flex; justify-content: space-around; padding: 10px 0; 
+    border-top: 1px solid #eee; z-index: 90; 
+    box-shadow: 0 -2px 10px rgba(0,0,0,0.05);
+}
+.nav-item { text-align: center; color: #aaa; font-size: 10px; cursor: pointer; }
+.nav-item.active { color: var(--navy-dark); font-weight: bold; }
+.nav-item i { font-size: 24px; display: block; margin-bottom: 2px; }
+
+/* HISTORY CARD */
+.history-card { 
+    background: white; padding: 15px; margin-bottom: 10px; 
+    border-radius: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    border-left: 5px solid #ccc;
+}
+.status-success { border-left-color: #28a745; }
+.status-pending { border-left-color: #ffc107; }
+.status-failed { border-left-color: #dc3545; }
+
+@keyframes goyang {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+    100% { transform: translateY(0); }
+}
+
+/* =========================================
+   FITUR TAMBAHAN: RUNNING TEXT
+   ========================================= */
+.running-text-container {
+    background: var(--navy-light); /* Pakai variabel warna yang udah ada */
+    color: var(--gold);            
+    padding: 10px 0;
+    overflow: hidden;
+    white-space: nowrap;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    position: relative;
+    z-index: 90;
+    font-family: 'Poppins', sans-serif; /* Biar fontnya sama kayak yang lain */
+}
+
+.running-text-content {
+    display: inline-block;
+    padding-left: 100%;            
+    animation: jalanTerus 20s linear infinite; /* 20 detik biar bacanya enak */
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+/* Animasi jalan dari kanan ke kiri */
+@keyframes jalanTerus {
+    0%   { transform: translate(0, 0); }
+    100% { transform: translate(-100%, 0); }
+}
+
+/* GAYA UNTUK BA LANDING PAGE */
+.ba-wrapper {
+    margin-bottom: 20px;
+    position: relative;
+    display: inline-block;
+}
+
+.img-ba-landing {
+    width: 150px; /* Ukuran foto */
+    height: 150px;
+    object-fit: cover;
+    border-radius: 50%; /* Jadi bulat */
+    border: 4px solid var(--gold); /* Bingkai emas */
+    box-shadow: 0 0 20px rgba(255, 193, 7, 0.6); /* Efek bersinar */
+    animation: floating 3s ease-in-out infinite;
+}
+
+.badge-ba {
+    background: var(--navy-dark);
+    color: var(--gold);
+    font-size: 10px;
+    font-weight: bold;
+    padding: 5px 10px;
+    border-radius: 20px;
+    position: absolute;
+    bottom: -5px;
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    border: 1px solid var(--gold);
+}
+
+@keyframes floating {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+    100% { transform: translateY(0px); }
+}
+
+/* GAYA UNTUK BA DI DALAM TOKO */
+.ba-store-banner {
+    background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+    border-radius: 15px;
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.2);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.ba-text h3 {
+    color: white;
+    font-weight: 900;
+    font-size: 24px;
+    margin: 0;
+    line-height: 1;
+    font-style: italic;
+}
+
+.ba-text p {
+    color: #eee;
+    font-size: 10px;
+    margin-top: 5px;
+}
+
+.ba-img-store {
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 3px solid white;
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    box-shadow: -5px 0 10px rgba(0,0,0,0.2);
+}
+
+/* === TOMBOL MUSIK === */
+.music-control {
+    position: fixed;
+    bottom: 90px; /* Sejajar sama tombol Telegram */
+    left: 20px;   /* Di Kiri */
+    width: 50px;
+    height: 50px;
+    background: linear-gradient(45deg, #ff00cc, #333399); /* Warna Disko */
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    font-size: 24px;
+    box-shadow: 0 4px 15px rgba(255, 0, 204, 0.5);
+    z-index: 9999;
+    cursor: pointer;
+    border: 2px solid white;
+    transition: transform 0.3s;
+}
+
+/* Animasi Muter (Pas Lagu Nyala) */
+.music-control.playing {
+    animation: muterTerus 3s linear infinite;
+    box-shadow: 0 0 20px rgba(255, 0, 204, 0.8);
+}
+
+.music-control:active { transform: scale(0.9); }
+
+@keyframes muterTerus {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* === GAYA BARU (HEADER & MUSIK) === */
+
+/* 1. Tombol Telegram di Header */
+.tele-header {
+    background: #0088cc;
+    color: white;
+    text-decoration: none;
+    padding: 6px 15px;
+    border-radius: 50px;
+    font-size: 12px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    transition: 0.2s;
+}
+
+.tele-header:active {
+    transform: scale(0.95);
+}
+
+/* 2. Baris Judul & Musik */
+.baris-judul-musik {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    border-left: 5px solid var(--navy-dark);
+    padding-left: 10px;
+}
+
+/* 3. Tombol Musik Inline */
+.music-inline {
+    background: linear-gradient(45deg, #ff00cc, #333399);
+    color: white;
+    padding: 6px 15px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    transition: 0.3s;
+}
+
+.music-inline:active {
+    transform: scale(0.95);
+}
+
+/* Hapus yang lama biar gak nongol */
+.floating-telegram, .music-control {
+    display: none !important;
+}
+
+/* =========================================
+   GAYA UNTUK HASIL GACHA
+   ========================================= */
+.voucher-card {
+    background: linear-gradient(135deg, #ffd700, #ff8c00);
+    padding: 30px;
+    border-radius: 20px;
+    text-align: center;
+    color: #000;
+    border: 5px solid #fff;
+    box-shadow: 0 0 30px rgba(255, 215, 0, 0.8);
+    animation: goyangVoucher 0.5s ease-in-out infinite alternate;
+    width: 90%;
+    max-width: 350px;
+}
+.voucher-card h2 { 
+    font-weight: 900; 
+    font-size: 28px; 
+    margin: 15px 0; 
+    text-shadow: 2px 2px 0px #fff; 
+}
+.voucher-card p { font-size: 13px; font-weight: bold; }
+
+.zonk-card {
+    background: #222; 
+    color: white; 
+    border: 5px solid #555; 
+    animation: none; 
+    box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+}
+.zonk-card h2 { text-shadow: none; color: #ff4d4d; }
+
+@keyframes goyangVoucher {
+    0% { transform: scale(1) rotate(-1deg); }
+    100% { transform: scale(1.05) rotate(1deg); }
+}
+/* =========================================
+   TAMPILAN EKSTRIM PC & LAPTOP (YO GAMING - FINAL FIX)
+   ========================================= */
+@media (min-width: 769px) {
+    body { padding-bottom: 0; }
+    .container { margin-left: 280px; max-width: calc(100% - 320px); padding-top: 40px; }
+
+    /* 1. Sidebar Kiri (Lebih Rapi & Gak Nabrak) */
+    .bottom-nav {
+        width: 260px; height: 100vh;
+        flex-direction: column; justify-content: flex-start;
+        left: 0; top: 0; padding-top: 80px;
+        border-top: none; border-right: 2px solid var(--gold);
+        background: var(--navy-dark);
+        box-shadow: 5px 0 15px rgba(0,0,0,0.15);
+    }
+    .nav-item { padding: 15px 30px; justify-content: flex-start; gap: 15px; width: 100%; }
+    .nav-item i { margin-bottom: 0; font-size: 1.2rem; }
+    .nav-item span { display: inline !important; font-size: 1rem; }
+
+    /* 2. Header & Running Text */
+    .navbar, .running-text-container { margin-left: 260px; width: calc(100% - 260px); }
+
+    /* 3. Grid Game 6 Kolom Lebar */
+    .game-grid { grid-template-columns: repeat(6, 1fr); gap: 20px; }
+    .card-game { height: 180px; }
+
+    /* =========================================
+       4. FIX DALEMAN MODAL BELI (BIAR SUPER LEGA)
+       ========================================= */
+    .modal-content { 
+        max-width: 950px !important; /* Modal dibikin gede banget */
+        height: auto; 
+        max-height: 85vh; 
+    }
+    .modal-body { 
+        display: flex; 
+        flex-direction: row !important; /* Dibelah dua Kiri & Kanan */
+        gap: 40px; 
+        padding: 40px !important; 
+    }
+    
+    /* Bagian Kiri: List Nominal Diamond */
+    #list-produk { 
+        flex: 1.5; 
+        max-height: 60vh; 
+        overflow-y: auto; 
+        padding-right: 15px; 
+        display: grid;
+        grid-template-columns: repeat(3, 1fr) !important; /* Nominal dijejer 3 baris ke samping */
+        gap: 15px;
+    }
+    
+    /* Bagian Kanan: Form Input ID & Tombol Bayar */
+    #form-input-area { 
+        flex: 1; 
+        border-left: 2px dashed #ccc; 
+        padding-left: 30px !important; 
+        display: flex; 
+        flex-direction: column; 
+        justify-content: flex-start;
+    }
+
+    /* FIX INPUTAN ID & ZONA YANG KEGENCET */
+    .input-modern { 
+        font-size: 16px !important; /* Font digedein biar ngetik angka enak */
+        padding: 15px !important;
+        width: 100% !important;
+    }
+    
+    /* Paksa kotak ID dan Zona melar bagi rata 50:50 */
+    #form-input-area > div[style*="display: flex"] {
+        gap: 15px !important;
+        width: 100% !important;
+    }
+    #form-input-area > div > input {
+        flex: 1 !important; /* Kunci biar inputnya gak menciut */
+        min-width: 0 !important; /* Biar ngetik panjang tetep aman */
+    }
+}
+

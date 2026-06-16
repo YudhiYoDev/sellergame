@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "id.my.yudhiyo.twa",
+        "sha256_cert_fingerprints": ["DE:B2:B1:13:FD:E5:38:47:BF:85:EF:BC:2E:AC:CC:00:63:06:A9:2F:DF:EF:79:B6:AF:A5:C1:75:28:B0:2A:5B"]
+      }
+    }]

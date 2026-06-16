@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>YO GAMING | Top Up Game Termurah & Terpercaya</title>
+    <meta name="description" content="YO GAMING adalah platform penyedia layanan top up mata uang game digital resmi yang didirikan oleh Yudhi Yo. Beroperasi 24 jam untuk melayani pengisian pulsa dan diamond berbagai game populer seperti Mobile Legends (MLBB) dan Sword of Justice (SOJ).">
+<meta name="keywords" content="Top up game, top up mobile legend, mobile legend, mlbb, ml, top up, sword of justice, soj top up game">
+<meta name="author" content="Yudhi Yo">
+<meta property="og:title" content="Yo GAMING | Top up game termurah">
+<meta property="og:description" content="YO GAMING adalah platform penyedia layanan top up mata uang game digital resmi yang didirikan oleh Yudhi Yo. Beroperasi 24 jam untuk melayani pengisian pulsa dan diamond berbagai game populer seperti Mobile Legends (MLBB) dan Sword of Justice (SOJ).">
+<meta property="og:image" content="https://yudhiyo.my.id/banner.jpg"> 
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="400">
+<meta property="og:image:height" content="400">
+<meta property="og:url" content="https://yudhiyo.my.id">
+<meta property="og:type" content="website">
+    <link rel="canonical" href="https://yudhiyo.my.id/" />
+    <link rel="icon" href="https://em-content.zobj.net/source/microsoft-teams/337/video-game_1f3ae.png" type="image/png">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@2.5.0/fonts/remixicon.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+
+    <div id="landing-page">
+        <div class="landing-content">
+    <div class="ba-wrapper">
+        <img src="starbite_ba.png" class="img-ba-landing" alt="Starbite BA">
+        <div class="badge-ba">✨STARBITE✨</div>
+    </div>
+    <h1 class="landing-title">YO GAMING <span style="color:var(--gold)">!!</span></h1>
+            <p style="font-size:14px; opacity:0.8;">Platform Top Up Game Tercepat se-Asia Tenggara.<br>Aman, Legal, & Open 24 Jam.</p>
+            <button onclick="masukToko()" class="btn-enter">MASUK TOKO 🚀</button>
+        </div>
+    </div>
+
+    <div id="app-container" style="display: none;">
+        <nav class="navbar">
+    <div class="logo">YO GAMING <span style="color:var(--gold)">TOP UP</span></div>
+    
+    <a href="https://t.me/TokoYudhibot" target="_blank" class="tele-header">
+        <i class="ri-telegram-plane-fill"></i> Telegram
+    </a>
+</nav>
+        
+        <div class="running-text-container">
+    <div class="running-text-content">
+        📢 INFO: Selamat Datang di YO GAMING! Top Up Termurah se-Indonesia. Server OPEN 24 Jam Non-stop. Proses 1-20 detik Masuk. 🔥 Promo Diamond MLBB sedang berlangsung! 🔥
+    </div>
+</div>
+
+        <div class="container">
+    <div id="page-home">
+        
+        <div class="ba-store-banner">
+            <div class="ba-text">
+                <small style="color:yellow;">Brand Ambassador</small>
+                <h3>STARBITE</h3>
+                <p>Rekomendasi Top Up Paling Aman!</p>
+            </div>
+            <img src="starbite_ba.png" class="ba-img-store">
+        </div>
+        <div class="hero-banner" onclick="bukaPromo()" style="cursor: pointer;">
+                    <div>
+                        <h2 style="font-weight:800; font-size:22px;">PROMO GUYSSS 🔥</h2>
+                        <p style="color:white; opacity:0.9;">Diskon spesial hari ini. Cek sekarang!</p>
+                    </div>
+                    <i class="ri-gift-2-fill" style="font-size:40px; color:white;"></i>
+                </div>
+
+                <div class="baris-judul-musik">
+    <h3 class="section-title" style="margin-bottom:0; border:none; padding:0;">
+        <i class="ri-gamepad-line"></i> Pilih Game
+    </h3>
+
+    <div class="music-inline" onclick="toggleMusic()">
+        <i class="ri-music-fill" id="icon-music"></i> Putar Musik
+    </div>
+</div>
+                <div id="list-game" class="game-grid"><div class="loading" style="color:#333">Memuat...</div></div>
+            </div>
+
+            <div id="page-history" style="display: none;">
+    <h3 class="section-title"><i class="ri-history-line"></i> Cek Pesanan</h3>
+    <input type="text" id="cek-nomor" class="input-modern" placeholder="Masukkan Nomor HP Pembelian">
+    <button onclick="cekTransaksi()" class="btn-3d" style="width:100%">🔍 Cari Data</button>
+    <div id="hasil-cari" style="margin-top:20px;"></div>
+</div>
+            <div id="page-gacha" style="display: none;">
+                <h3 class="section-title"><i class="ri-vip-diamond-fill" style="color:var(--gold)"></i> Gacha Hoki</h3>
+                <div style="background:var(--navy-dark); color:white; padding:20px; border-radius:15px; text-align:center; margin-bottom:20px; box-shadow:0 4px 10px rgba(0,0,0,0.1);">
+                    <p style="font-size:12px; opacity:0.8;">Cek Total Point Kamu</p>
+                    <input type="tel" id="gacha-nomor" class="input-modern" placeholder="Masukkan Nomor HP Pembelian" style="text-align:center; margin-top:10px;">
+                    <button onclick="cekPointGacha()" class="btn-checkout" style="margin-top:10px; padding:10px;">CEK POINT</button>
+                    <h2 id="display-point" style="margin-top:15px; color:var(--gold); display:none; font-weight:900;">0 Poin</h2>
+                </div>
+                
+                <button id="btn-spin" onclick="spinGacha()" class="btn-3d" style="width:100%; height:60px; font-size:18px; display:none;">🎲 SPIN (2.500 Poin) 🎲</button>
+                <p style="font-size:10px; text-align:center; margin-top:10px; color:#666;">*Setiap pembelian kelipatan harga tertentu akan mendapatkan point. Kumpulkan dan menangkan Voucher Top Up!</p>
+            </div>
+
+            <div id="modal-voucher" class="modal">
+                <div class="modal-content" style="background: transparent; box-shadow: none; justify-content: center; align-items: center; height: 100vh; margin:0;">
+                    <div id="voucher-result" class="voucher-card">
+                        </div>
+                    <button onclick="document.getElementById('modal-voucher').style.display='none'" class="btn-3d" style="margin-top:20px; background:#dc3545; box-shadow: 0 5px 0 #a71d2a;">TUTUP</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="bottom-nav">
+            <div class="nav-item active" onclick="gantiHalaman('home', this)">
+                <i class="ri-store-2-line"></i><span>Store</span>
+            </div>
+            <div class="nav-item" onclick="gantiHalaman('history', this)">
+                <i class="ri-file-list-3-line"></i><span>History</span>
+            </div>
+            <div class="nav-item" onclick="gantiHalaman('gacha', this)">
+                <i class="ri-vip-diamond-line"></i><span>Gacha</span>
+            </div>
+            <div class="nav-item" onclick="bukaAkun(this)">
+                <i class="ri-user-settings-line"></i><span>Admin</span>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-beli" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modal-title">Top Up</h3>
+                <span onclick="tutupModal()" class="close-btn">&times;</span>
+            </div>
+            <div class="modal-body">
+                <p style="font-size:12px; color:#555; margin-bottom:10px;">1. Pilih Nominal</p>
+                <div id="list-produk" class="produk-grid">Loading...</div>
+                
+                <div id="form-input-area" style="display:none; margin-top:20px; border-top:1px dashed #ccc; padding-top:20px;">
+                    <p id="label-data" style="font-size:12px; color:#555; margin-bottom:10px;">2. Masukkan Data</p>
+
+                    <div style="display:flex; gap:10px; margin-bottom: 10px;">
+                        <input type="text" id="input-id" class="input-modern" placeholder="User ID" style="flex: 2;">
+                        <input type="number" id="input-zone" class="input-modern" placeholder="Zone ID" style="flex: 1; display:none;">
+                    </div>
+
+                    <select id="input-server" class="input-modern" style="display:none; margin-bottom: 10px;">
+                        <option value="">-- Pilih Server --</option>
+                        <option value="asia">asia</option>
+                        <option value="Europe">Europe</option>
+                        <option value="North America">North America</option>
+                        <option value="South America">South America</option>
+                        <option value="East Asia">East Asia</option>
+                    </select>
+
+                    <input type="tel" id="input-wa" class="input-modern" placeholder="No. HP (nomor WA AKTIF)">
+                    
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-top:10px;">
+                        <span style="color:#555;">Total Bayar:</span>
+                        <span id="total-harga" style="font-size:20px; font-weight:800; color:var(--navy-dark)">Rp 0</span>
+                    </div>
+                    <button id="btn-beli" onclick="prosesBeli()" class="btn-checkout">BAYAR SEKARANG 💳</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+        <div id="modal-bayar" class="modal">
+        <div class="modal-content" style="max-width: 400px;">
+            <div class="modal-header" style="background:#28a745;">
+                <h3>✅ PEMBAYARAN</h3>
+                <span onclick="tutupModalBayar()" class="close-btn">&times;</span>
+            </div>
+            
+            <div class="modal-body">
+                <p style="text-align:center; font-size:13px; color:#555; margin-bottom:15px;">
+                    Scan QRIS ini atau transfer manual:
+                </p>
+
+                <div style="text-align:center; margin-bottom:20px; background:#fff; padding:15px; border-radius:15px; border:1px solid #eee; box-shadow:0 2px 5px rgba(0,0,0,0.05);">
+                    <img src="qris.jpg" alt="QRIS DANA" style="width:100%; max-width:220px; border-radius:10px; display:block; margin:0 auto;">
+                    <p style="font-size:11px; color:#888; margin-top:10px;">
+                        <i class="ri-smartphone-line"></i> Support All E-Wallet & M-Banking
+                    </p>
+                </div>
+                <div style="background:#e3f2fd; padding:15px; border-radius:10px; margin-bottom:20px; text-align:center; border:1px dashed #007bff;">
+                    <span style="color:#555; font-size:12px;">Total Transfer (Wajib Sesuai):</span><br>
+                    <span id="bayar-harga" style="font-size:32px; font-weight:800; color:#007bff;">Rp 0</span>
+                </div>
+
+                <div class="card-bank">
+                    <div style="display:flex; justify-content:space-between; align-items:center;">
+                        <div style="display:flex; align-items:center; gap:15px;">
+                            <div style="font-weight:900; font-size:24px; color:#118EEA; width:80px;">DANA</div> 
+                            <div>
+                                <div style="font-size:16px; font-weight:bold; color:#333;">089601629838</div>
+                                <div style="font-size:10px; color:#888;">a.n YUDHI YO</div>
+                            </div>
+                        </div>
+                        <button onclick="salinTeks('089601629838')" class="btn-3d" style="padding:5px 10px; font-size:10px;">SALIN</button>
+                    </div>
+                </div>
+
+                <div class="card-bank">
+                    <div style="display:flex; justify-content:space-between; align-items:center;">
+                        <div style="display:flex; align-items:center; gap:15px;">
+                            <div style="font-weight:900; font-size:16px; color:#005E6A; width:80px; line-height:1.2;">BANK<br>PERMATA</div>
+                            <div>
+                                <div style="font-size:16px; font-weight:bold; color:#333;">4205188679</div>
+                                <div style="font-size:10px; color:#888;">a.n YUDHI YO</div>
+                            </div>
+                        </div>
+                        <button onclick="salinTeks('4205188679')" class="btn-3d" style="padding:5px 10px; font-size:10px;">SALIN</button>
+                    </div>
+                </div>
+
+                <button onclick="kirimBuktiWA()" class="btn-checkout" style="background:#25D366; box-shadow: 0 5px 0 #128C7E; width:100%; margin-bottom:10px;">
+    <i class="ri-whatsapp-fill"></i> KONFIRMASI WHATSAPP (FAST)
+</button>
+
+<div style="display:flex; gap:10px;">
+    <button onclick="kirimBuktiTelegram()" class="btn-checkout" style="background:#0088cc; box-shadow: 0 5px 0 #0077b5; flex:1; font-size:12px; margin-top:0;">
+        <i class="ri-telegram-plane-fill"></i> TELEGRAM
+    </button>
+    
+    <button onclick="kirimBuktiDiscord()" class="btn-checkout" style="background:#5865F2; box-shadow: 0 5px 0 #4752C4; flex:1; font-size:12px; margin-top:0;">
+        <i class="ri-discord-fill"></i> DISCORD
+    </button>
+</div>
+<p style="text-align:center; font-size:10px; color:#888; margin-top:5px;">
+    *Pilih salah satu untuk konfirmasi. Format chat otomatis tersalin.
+</p>
+            </div>
+        </div>
+    </div>
+
+<a href="https://t.me/TokoYudhibot" target="_blank" class="floating-telegram">
+    <i class="ri-telegram-plane-fill"></i> JOIN TELEGRAM
+</a>
+<audio id="bgm" loop>
+    <source src="lagu.mp3" type="audio/mpeg">
+</audio>
+
+<div class="music-control" onclick="toggleMusic()">
+    <i class="ri-music-fill" id="icon-music"></i>
+</div>
+
+    <script src="script.js"></script>
+</body>
+</html>
