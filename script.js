@@ -1,8 +1,8 @@
 // ==========================================
 // 1. SETTING SUPABASE (YO GAMING)
 // ==========================================
-const SUPABASE_URL = 'https://jpavxamzswrnbtepsozo.supabase.co'; 
-const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImpwYXZ4YW16c3dybmJ0ZXBzb3pvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzM0MTI2NTksImV4cCI6MjA4ODk4ODY1OX0.YEu_zaFgqpD74QOuVWyymKbg7ynxEuJpqcCR-wIJm1M';
+const SUPABASE_URL = 'https://api.yudhiyo-tecno.com'; 
+const SUPABASE_KEY = 'eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJzdXBhYmFzZSIsImlhdCI6MTc4MTUxODMyMCwiZXhwIjo0OTM3MTkxOTIwLCJyb2xlIjoiYW5vbiJ9.7MzLWh3rHPjrTP5h56wQHgGhv5v4GtI5yIM19Qdyw_c';
 
 const cleanKey = SUPABASE_KEY.replace(/\s/g, ''); 
 const cleanUrl = SUPABASE_URL.replace(/\s/g, '');
